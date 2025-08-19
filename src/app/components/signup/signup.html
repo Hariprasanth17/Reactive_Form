@@ -1,0 +1,92 @@
+<div class="container">
+    <div class="form-container">
+        <form [formGroup]="SignUpForm" (ngSubmit)="onSubmit()">
+
+            <!-- First Name -->
+            <div class="form-element">
+                <p>First Name* :</p>
+                <input type="text" formControlName="firstName" />
+                @if(SignUpForm.get('firstName')?.touched && SignUpForm.get('firstName')?.hasError('required')){
+                <small class="error">First name is required</small>
+                }
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-element">
+                <p>Last Name* :</p>
+                <input type="text" formControlName="lastName" />
+                @if(SignUpForm.get('lastName')?.touched && SignUpForm.get('lastName')?.hasError('required')) {
+                <small class="error">Last name is required</small>
+                }
+            </div>
+
+            <!-- Mobile Number -->
+            <div class="form-element">
+                <p>Mobile Number* :</p>
+                <input type="number" formControlName="mobileNumber" />
+                @if(SignUpForm.get('mobileNumber')?.touched && SignUpForm.get('mobileNumber')?.hasError('required')){
+                <small class="error">Mobile is required</small>
+                }
+                @if(SignUpForm.get('mobileNumber')?.touched && SignUpForm.get('mobileNumber')?.hasError('pattern')) {
+                <small class="error">Mobile number must be 10 digits</small>
+                }
+            </div>
+
+            <!--Email -->
+            <div class="form-element">
+                <p>Email* :</p>
+                <input type="email" formControlName="email" />
+                @if(SignUpForm.get('email')?.touched && SignUpForm.get('email')?.hasError('required')){
+                <small class="error">Email is required</small>
+                }
+                @if(SignUpForm.get('email')?.touched && SignUpForm.get('email')?.hasError('email')){
+                <small class="error">Please Enter a valid email</small>
+                }
+            </div>
+
+            <!-- Password -->
+            <div class="form-element password-container">
+                <p>Password* :</p>
+                <input [type]="showPassword ? 'text' : 'password'" formControlName="password" />
+                <span class="eye-icon" (click)="togglePassword()">
+                    <i class="{{ showPassword ? 'bi bi-eye-slash-fill' : 'bi bi-eye-fill' }}"></i>
+                </span>
+                @if(SignUpForm.get('password')?.touched && SignUpForm.get('password')?.hasError('required')){
+                <small class="error">Password is required</small>
+                }
+                @if(SignUpForm.get('password')?.touched && SignUpForm.get('password')?.hasError('minlength')){
+                <small class="error">Password must be at least 6 characters</small>
+                }
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-element password-container">
+                <p>Confirm Password* :</p>
+                <input [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmPassword" />
+                <span class="eye-icon" (click)="toggleConfirmPassword()">
+                    <i class="{{ showConfirmPassword ? 'bi bi-eye-slash-fill' : 'bi bi-eye-fill' }}"></i>
+                </span>
+                @if(SignUpForm.get('confirmPassword')?.touched &&
+                SignUpForm.get('confirmPassword')?.hasError('required')){
+                <small class="error">Confirm password is required</small>
+                }
+                @if(SignUpForm.hasError('passwordMismatch') && SignUpForm.get('confirmPassword')?.touched) {
+                <small class="error">Passwords do not match</small>
+                }
+            </div>
+
+
+            <!-- Terms and Conditions -->
+            <div class="form-element">
+                <div class="checkbox-container">
+                    <input type="checkbox" formControlName="terms" />
+                    <p>I agree to the <a href="#">Terms and Conditions</a></p>
+                </div>
+                @if(SignUpForm.get('terms')?.touched && SignUpForm.get('terms')?.invalid ) {
+                <small class="error">You must agree before submitting</small>
+                }
+            </div>
+            <button type="submit" [disabled]="SignUpForm.invalid">Submit</button>
+        </form>
+    </div>
+</div>

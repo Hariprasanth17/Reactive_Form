@@ -1,0 +1,103 @@
+* {
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+}
+
+.container {
+    background-color: rgb(213, 229, 223);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-container {
+    background-color: rgb(15, 80, 33);
+    padding: 10px 100px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+form input {
+    color: black;
+    width: 250px;
+    height: 35px;
+    margin: 5px 0;
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    background-color: rgb(213, 229, 223);
+    font-size: medium;
+}
+
+form p {
+    color: white;
+    margin: 10px 0 5px;
+}
+
+form button {
+    margin-top: 20px;
+    height: 40px;
+    width: 100px;
+    background-color: rgb(213, 229, 223);
+    border: none;
+    border-radius: 5px;
+    color: rgb(15, 80, 33);
+    font-weight: bold;
+}
+
+form button:hover {
+    background-color: white;
+    cursor: pointer;
+}
+
+.form-element {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.checkbox-container input {
+    width: 18px;
+    height: 18px;
+    margin: 5px 10px 0px 0px;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+}
+
+.password-container {
+    position: relative;
+    width: 100%;
+}
+
+.password-container input {
+    width: 250px;
+    height: 35px;
+    padding-right: 35px;
+}
+
+.password-container .eye-icon {
+    position: absolute;
+    right: 15px;
+    top: 47px;
+    cursor: pointer;
+    color: black;
+    font-size: 18px;
+}
